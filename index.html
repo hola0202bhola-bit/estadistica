@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadística App - Low Poly Style</title>
+    <!-- Montserrat Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar">
+        <div class="logo">ESTADÍSTICA<span>APP</span></div>
+        <ul class="nav-links">
+            <li><a href="#hero">Inicio</a></li>
+            <li><a href="#stats">Estadística</a></li>
+            <li><a href="#table">Frecuencias</a></li>
+            <li><a href="#charts">Gráficos</a></li>
+            <li><a href="#math">Probabilidad</a></li>
+        </ul>
+        <div class="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <!-- Section 1: Hero (White with Cobalt Blue) -->
+    <header id="hero" class="section hero">
+        <div class="content">
+            <h1>Herramienta Educativa de Probabilidad y Estadística</h1>
+            <p>Aprende, calcula y visualiza datos de forma dinámica con un diseño geométrico moderno.</p>
+            <a href="#stats" class="btn">Comenzar ahora</a>
+        </div>
+    </header>
+
+    <!-- Section 2: Stats / Data Entry (White) -->
+    <section id="stats" class="section stats">
+        <header class="section-header">
+            <h2>Módulo de Datos</h2>
+        </header>
+        <div class="container">
+            <div class="data-input">
+                <textarea id="data-raw" placeholder="Ingresa datos separados por comas (ej. 10, 15, 20, 25...)"></textarea>
+                <div class="controls">
+                    <button id="btn-calculate" class="btn secondary">Calcular Todo</button>
+                    <button id="btn-random" class="btn secondary">Generar 20 Aleatorios</button>
+                </div>
+            </div>
+            
+            <div class="results-grid">
+                <div class="res-card"><span>Media:</span> <b id="res-mean">-</b></div>
+                <div class="res-card"><span>Mediana:</span> <b id="res-median">-</b></div>
+                <div class="res-card"><span>Moda:</span> <b id="res-mode">-</b></div>
+                <div class="res-card"><span>Rango:</span> <b id="res-range">-</b></div>
+                <div class="res-card"><span>Varianza:</span> <b id="res-variance">-</b></div>
+                <div class="res-card"><span>Desviación:</span> <b id="res-std">-</b></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Frequency Table (Light Blue-Gray #f2f2f2) -->
+    <section id="table" class="section table-section">
+        <header class="section-header">
+            <h2>Tabla de Frecuencias</h2>
+        </header>
+        <div class="container">
+            <div class="table-wrapper">
+                <table id="frequency-table">
+                    <thead>
+                        <tr>
+                            <th>Dato (x)</th>
+                            <th>fi</th>
+                            <th>fr</th>
+                            <th>Fi</th>
+                            <th>Fr</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Dinámico -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Charts (Medium Blue-Gray #bdc3c7) -->
+    <section id="charts" class="section charts-section">
+        <header class="section-header">
+            <h2>Visualización de Datos</h2>
+        </header>
+        <div class="container grid-2">
+            <div class="chart-container">
+                <h3>Histograma y Polígono</h3>
+                <canvas id="chart-histogram"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Ojiva (Frecuencia Acumulada)</h3>
+                <canvas id="chart-ogive"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Diagrama de Pareto</h3>
+                <canvas id="chart-pareto"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Math / Probability (Sand/Earth #d2c5b4) -->
+    <section id="math" class="section math-section">
+        <header class="section-header">
+            <h2>Probabilidad y Combinatoria</h2>
+        </header>
+        <div class="container grid-2">
+            <div class="prob-card">
+                <h3>Calculadora de Conjuntos</h3>
+                <div class="input-group">
+                    <input type="text" id="set-a" placeholder="Conjunto A (ej. 1,2,3)">
+                    <input type="text" id="set-b" placeholder="Conjunto B (ej. 3,4,5)">
+                </div>
+                <div class="results-text">
+                    <p>A ∪ B: <span id="res-union">-</span></p>
+                    <p>A ∩ B: <span id="res-intersection">-</span></p>
+                    <p>A - B: <span id="res-difference">-</span></p>
+                </div>
+            </div>
+            <div class="prob-card">
+                <h3>Combinatoria</h3>
+                <div class="input-group">
+                    <input type="number" id="comb-n" placeholder="n">
+                    <input type="number" id="comb-r" placeholder="r">
+                </div>
+                <div class="results-text">
+                    <p>P(n,r) = n! / (n-r)!: <span id="res-permutation">-</span></p>
+                    <p>C(n,r) = n! / (r!(n-r)!): <span id="res-combination">-</span></p>
+                </div>
+            </div>
+        </div>
+        <div class="container tree-container">
+            <h3>Diagrama de Árbol Dinámico</h3>
+            <div id="tree-diagram" class="tree">
+                <!-- Generado dinámicamente o canvas -->
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>© 2026 Estadística App. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="js/engine.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
